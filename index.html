@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="SmartTraffic - Sistema inteligente de gestión semafórica para vehículos, ciclistas y vehículos de emergencia">
+    <title>SmartTraffic - Gestión Semafórica Inteligente</title>
+
+    <link href="style.css" rel="stylesheet">
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1150px;
+            margin: 0 auto;
+        }
+
+        .row {
+            display: flex;
+            flex-wrap: wrap;
+            margin-left: -15px;
+            margin-right: -15px;
+        }
+
+        [class*="col-"] {
+            padding-left: 15px;
+            padding-right: 15px;
+            box-sizing: border-box;
+        }
+
+        .col-md-2 {
+            width: 20%;
+        }
+
+        .col-md-3 {
+            width: 25%;
+        }
+
+        .col-md-4 {
+            width: 33.333%;
+        }
+
+        .col-md-6 {
+            width: 50%;
+        }
+
+        .col-md-7 {
+            width: 58.333%;
+        }
+
+        .col-md-8 {
+            width: 66.666%;
+        }
+
+        .col-md-12 {
+            width: 100%;
+        }
+
+        .col-sm-4 {
+            width: 33.333%;
+        }
+
+        .col-sm-6 {
+            width: 50%;
+        }
+
+        .col-xs-6 {
+            width: 50%;
+        }
+
+        .text-right {
+            text-align: right;
+        }
+
+        .feature-icon {
+            font-weight: bold;
+            font-size: 18px;
+            color: #23a455;
+        }
+
+        .feature-icon span {
+            display: inline-block;
+            padding: 12px 14px;
+            border: 2px solid #23a455;
+            border-radius: 50%;
+            min-width: 55px;
+            text-align: center;
+        }
+
+        .social-icons a {
+            padding: 10px 14px;
+            text-decoration: none;
+            color: #ffffff;
+            background: #23a455;
+            border-radius: 4px;
+            font-size: 13px;
+        }
+
+        .contact-info .contact-label {
+            color: #23a455;
+            font-weight: bold;
+        }
+
+        @media (max-width: 800px) {
+            .col-md-2,
+            .col-md-3,
+            .col-md-4,
+            .col-md-6,
+            .col-md-7,
+            .col-md-8,
+            .col-md-12,
+            .col-sm-4,
+            .col-sm-6,
+            .col-xs-6 {
+                width: 100%;
+            }
+
+            .row {
+                display: block;
+            }
+
+            .text-right {
+                text-align: left;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<input type="checkbox" id="sidebar-toggle" class="sidebar-toggle-checkbox">
+
+<label for="sidebar-toggle" id="hamburger-btn" class="hamburger-btn">
+    <span></span>
+    <span></span>
+    <span></span>
+</label>
+
+<div id="sidebar-menu">
+    <div class="sidebar-header">
+        <img src="img/logo.png" alt="SmartTraffic" class="sidebar-logo-img">
+    </div>
+
+    <ul class="sidebar-nav">
+        <li><a href="#home"><span class="nav-text">Inicio</span></a></li>
+        <li><a href="#power"><span class="nav-text">Características</span></a></li>
+        <li><a href="#screenshots"><span class="nav-text">Componentes</span></a></li>
+        <li><a href="#team"><span class="nav-text">Equipo</span></a></li>
+        <li><a href="#updates"><span class="nav-text">Actualizaciones</span></a></li>
+        <li><a href="#contact"><span class="nav-text">Contacto</span></a></li>
+    </ul>
+</div>
+
+<div id="main-content">
+    <header id="header">
+        <div class="header-left">
+            <div class="logo">
+                <a href="#home" class="logo-link">
+                    <img src="img/logo.png" alt="SmartTraffic">
+                </a>
+            </div>
+        </div>
+
+        <div class="social-icons">
+            <a href="#contact">Contacto</a>
+        </div>
+    </header>
+
+    <section id="home" class="hero-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-7">
+                    <div class="hero-content">
+                        <h1>Semáforos Inteligentes <span class="highlight">SmartTraffic</span></h1>
+
+                        <p class="hero-description">
+                            Sistema inteligente de gestión semafórica con sensores IoT y lectores RFID que detectan
+                            vehículos, ciclistas y emergencias en tiempo real. SmartTraffic ajusta los tiempos de luz verde
+                            según el flujo de la vía, activa fases seguras para ciclistas y prioriza vehículos de emergencia.
+                        </p>
+
+                        <a href="#power" class="btn-hero">
+                            VER CARACTERÍSTICAS
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="power" class="features-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Características Principales</h2>
+                <p>SmartTraffic integra sensores, RFID, control adaptativo y monitoreo para simular una intersección inteligente.</p>
+            </div>
+
+            <div class="row feature-row">
+                <div class="col-md-4 col-sm-6 feature-col">
+                    <div class="feature-box">
+                        <div class="feature-icon">
+                            <img src="img/screenshots/icono-flujo-vehicular.jpg" alt="Detección de flujo vehicular">
+                        </div>
+                        <h3>Detección de flujo vehicular</h3>
+                        <p>El sistema identifica la cantidad de vehículos en cada vía mediante sensores, permitiendo reconocer zonas congestionadas y ajustar los tiempos del semáforo.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-4 col-sm-6 feature-col">
+                    <div class="feature-box">
+                        <div class="feature-icon">
+                            <img src="img/screenshots/icono-ciclista.png" alt="Detección de ciclistas">
+                        </div>
+                        <h3>Detección de ciclistas</h3>
+                        <p>SmartTraffic reconoce la presencia de ciclistas en la zona de cruce para activar una fase segura y reducir conflictos con vehículos motorizados.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-4 col-sm-6 feature-col">
+                    <div class="feature-box">
+                        <div class="feature-icon">
+                            <img src="img/screenshots/icono-rfid.png" alt="Prioridad RFID">
+                        </div>
+                        <h3>Prioridad RFID para emergencias</h3>
+                        <p>El sistema identifica ambulancias, patrulleros o bomberos autorizados mediante RFID y les otorga prioridad automática en la intersección.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-4 col-sm-6 feature-col">
+                    <div class="feature-box">
+                        <div class="feature-icon">
+                            <img src="img/screenshots/icono-semaforo.png" alt="Control adaptativo">
+                        </div>
+                        <h3>Control adaptativo</h3>
+                        <p>Los tiempos de luz verde se ajustan según el flujo vehicular detectado, evitando esperas innecesarias en vías con baja demanda.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-4 col-sm-6 feature-col">
+                    <div class="feature-box">
+                        <div class="feature-icon">
+                            <img src="img/screenshots/icono-panel.png" alt="Panel de monitoreo">
+                        </div>
+                        <h3>Panel de monitoreo</h3>
+                        <p>Desde el servidor se puede visualizar el estado de sensores, fases activas, alertas e historial de eventos de la intersección.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-4 col-sm-6 feature-col">
+                    <div class="feature-box">
+                        <div class="feature-icon">
+                            <img src="img/screenshots/icono-respaldo.png" alt="Modo de respaldo">
+                        </div>
+                        <h3>Modo de respaldo</h3>
+                        <p>Ante una falla crítica o pérdida de conexión, el sistema activa un ciclo semafórico seguro para mantener operativa la intersección.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="screenshots" class="screenshots-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Componentes del Sistema</h2>
+                <p>SmartTraffic utiliza controladores, sensores, módulos RFID, actuadores y una central de monitoreo dentro de Cisco Packet Tracer.</p>
+            </div>
+
+            <div class="row">
+                <div class="col-md-3 col-sm-6">
+                    <div class="screenshot-item">
+                        <img src="img/screenshots/monitoreo.jpg" alt="Monitoreo del sistema">
+                        <p class="screenshot-caption">Monitoreo del sistema</p>
+                    </div>
+                </div>
+
+                <div class="col-md-3 col-sm-6">
+                    <div class="screenshot-item">
+                        <img src="img/screenshots/sincronizacion.jpg" alt="Control adaptativo">
+                        <p class="screenshot-caption">Control adaptativo</p>
+                    </div>
+                </div>
+
+                <div class="col-md-3 col-sm-6">
+                    <div class="screenshot-item">
+                        <img src="img/screenshots/mapa%20de%20red.jpg" alt="Mapa de red">
+                        <p class="screenshot-caption">Mapa de red</p>
+                    </div>
+                </div>
+
+                <div class="col-md-3 col-sm-6">
+                    <div class="screenshot-item">
+                        <img src="img/screenshots/panel%20de%20control.png" alt="Panel de control">
+                        <p class="screenshot-caption">Panel de control</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-3 col-sm-6">
+                    <div class="screenshot-item">
+                        <img src="img/screenshots/reportes-analiticos.jpg" alt="Historial de eventos">
+                        <p class="screenshot-caption">Historial de eventos</p>
+                    </div>
+                </div>
+
+                <div class="col-md-3 col-sm-6">
+                    <div class="screenshot-item">
+                        <img src="img/screenshots/RFID.png" alt="Control RFID">
+                        <p class="screenshot-caption">Control RFID</p>
+                    </div>
+                </div>
+
+                <div class="col-md-3 col-sm-6">
+                    <div class="screenshot-item">
+                        <img src="img/screenshots/ciclistas.jpg" alt="Fase para ciclistas">
+                        <p class="screenshot-caption">Fase para ciclistas</p>
+                    </div>
+                </div>
+
+                <div class="col-md-3 col-sm-6">
+                    <div class="screenshot-item">
+                        <img src="img/screenshots/Panel%20de%20Configuración.jpg" alt="Configuración del sistema">
+                        <p class="screenshot-caption">Configuración del sistema</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="team" class="team-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Equipo de Trabajo</h2>
+                <p>Estudiantes de Ingeniería de Software UPC responsables del desarrollo de SmartTraffic.</p>
+            </div>
+
+            <div class="row" style="display: flex; justify-content: center; flex-wrap: wrap;">
+                <div class="col-md-2 col-sm-4 col-xs-6">
+                    <div class="team-member">
+                        <div class="team-photo">
+                            <img src="img/team/Kevin.png" alt="Kevin Joel Geronimo Puma">
+                        </div>
+                        <h4>Kevin Joel Geronimo Puma</h4>
+                        <span>Configuración y componentes</span>
+                    </div>
+                </div>
+
+                <div class="col-md-2 col-sm-4 col-xs-6">
+                    <div class="team-member">
+                        <div class="team-photo">
+                            <img src="img/team/Leo.jpg" alt="Leonardo Miguel Lino Quispe">
+                        </div>
+                        <h4>Leonardo Miguel Lino Quispe</h4>
+                        <span>Diagramas y estructura lógica</span>
+                    </div>
+                </div>
+
+                <div class="col-md-2 col-sm-4 col-xs-6">
+                    <div class="team-member">
+                        <div class="team-photo">
+                            <img src="img/team/enrique.jpg" alt="Enrique Augusto Ochoa Prado">
+                        </div>
+                        <h4>Enrique Ochoa</h4>
+                        <span>Implementación en Cisco Packet Tracer</span>
+                    </div>
+                </div>
+
+                <div class="col-md-2 col-sm-4 col-xs-6">
+                    <div class="team-member">
+                        <div class="team-photo">
+                            <img src="img/team/Esteban.png" alt="Esteban Valentino Alvarez Falen">
+                        </div>
+                        <h4>Esteban Valentino Alvarez Falen</h4>
+                        <span>Propuesta y funcionalidades</span>
+                    </div>
+                </div>
+
+                <div class="col-md-2 col-sm-4 col-xs-6">
+                    <div class="team-member">
+                        <div class="team-photo">
+                            <img src="img/team/elias.jpg" alt="Elias Daniel Ramos Cerdan">
+                        </div>
+                        <h4>Elias Ramos</h4>
+                        <span>Gestión, presupuesto y cronograma</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="updates" class="updates-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Actualizaciones del Proyecto</h2>
+                <p>Avances implementados para validar SmartTraffic en Cisco Packet Tracer.</p>
+            </div>
+
+            <div class="timeline">
+                <div class="timeline-line"></div>
+
+                <div class="timeline-item">
+                    <div class="timeline-badge white"></div>
+                    <div class="timeline-content right">
+                        <div class="timeline-date">
+                            <strong>Abril</strong>
+                            <span>2026</span>
+                        </div>
+                        <div class="timeline-box">
+                            <h4>Prototipo Validado <span>- Sprint 1</span></h4>
+                            <p>Validación inicial del sistema SmartTraffic mediante simulación en Cisco Packet Tracer, comprobando la comunicación entre sensores, controladores y servidor.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-badge red"></div>
+                    <div class="timeline-content left">
+                        <div class="timeline-date">
+                            <strong>Mayo</strong>
+                            <span>2026</span>
+                        </div>
+                        <div class="timeline-box">
+                            <h4>Sensores IoT <span>- Implementación Piloto</span></h4>
+                            <p>Integración de sensores de movimiento para simular la detección de vehículos y ciclistas en la intersección. Los datos permiten ajustar la lógica semafórica según el flujo detectado.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-badge yellow"></div>
+                    <div class="timeline-content right">
+                        <div class="timeline-date">
+                            <strong>Junio</strong>
+                            <span>2026</span>
+                        </div>
+                        <div class="timeline-box">
+                            <h4>Panel Operador <span>- Interfaz Mejorada</span></h4>
+                            <p>Configuración del Server-PT como central de monitoreo y servidor web. Desde este entorno se presenta la landing page y se representa el acceso al sistema SmartTraffic.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-badge blue"></div>
+                    <div class="timeline-content left">
+                        <div class="timeline-date">
+                            <strong>Julio</strong>
+                            <span>2026</span>
+                        </div>
+                        <div class="timeline-box">
+                            <h4>RFID Emergencias <span>- Nueva Funcionalidad</span></h4>
+                            <p>Integración de RFID Reader y RFID Card para simular la identificación de ambulancias, patrulleros o bomberos y activar prioridad automática en la intersección.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-badge green"></div>
+                    <div class="timeline-content right">
+                        <div class="timeline-date">
+                            <strong>Agosto</strong>
+                            <span>2026</span>
+                        </div>
+                        <div class="timeline-box">
+                            <h4>Control Adaptativo <span>- Lógica Semafórica</span></h4>
+                            <p>Programación del controlador para ajustar los tiempos de luz verde según el flujo vehicular detectado, considerando fases seguras para ciclistas y prioridad de emergencia.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="testimonial-section">
+        <div class="container">
+            <div class="testimonial-wrapper">
+                <input type="radio" name="testimonial" id="testimonial-1" class="testimonial-radio" checked>
+                <input type="radio" name="testimonial" id="testimonial-2" class="testimonial-radio">
+                <input type="radio" name="testimonial" id="testimonial-3" class="testimonial-radio">
+
+                <div class="testimonial-slider">
+                    <div class="testimonial-item">
+                        <div class="quote-icon">"</div>
+                        <p class="testimonial-text">
+                            Para los conductores, SmartTraffic busca reducir esperas innecesarias al adaptar los tiempos del semáforo según el flujo vehicular detectado en cada vía.
+                        </p>
+                        <div class="testimonial-avatar">
+                            <img src="img/user1.jpg" alt="Conductor urbano">
+                        </div>
+                        <h4 class="testimonial-name">Conductores urbanos</h4>
+                        <span class="testimonial-role">Mayor fluidez vehicular</span>
+                    </div>
+
+                    <div class="testimonial-item">
+                        <div class="quote-icon">"</div>
+                        <p class="testimonial-text">
+                            Para los ciclistas, el sistema considera fases de cruce más seguras, evitando conflictos directos con vehículos motorizados en la intersección.
+                        </p>
+                        <div class="testimonial-avatar">
+                            <img src="img/user3.jpg" alt="Ciclista urbano">
+                        </div>
+                        <h4 class="testimonial-name">Ciclistas urbanos</h4>
+                        <span class="testimonial-role">Cruces más seguros</span>
+                    </div>
+
+                    <div class="testimonial-item">
+                        <div class="quote-icon">"</div>
+                        <p class="testimonial-text">
+                            Para vehículos de emergencia, SmartTraffic simula prioridad automática mediante RFID, permitiendo representar una respuesta más rápida en situaciones críticas.
+                        </p>
+                        <div class="testimonial-avatar">
+                            <img src="img/user2.jpg" alt="Vehículo de emergencia">
+                        </div>
+                        <h4 class="testimonial-name">Vehículos de emergencia</h4>
+                        <span class="testimonial-role">Prioridad automática</span>
+                    </div>
+                </div>
+
+                <div class="testimonial-dots">
+                    <label for="testimonial-1" class="dot"></label>
+                    <label for="testimonial-2" class="dot"></label>
+                    <label for="testimonial-3" class="dot"></label>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Contáctanos</h2>
+                <p>Solicita más información sobre la propuesta SmartTraffic y su simulación en Cisco Packet Tracer.</p>
+            </div>
+
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="contact-info">
+                        <h4>UrbanSync - SmartTraffic</h4>
+                        <p>Universidad Peruana de Ciencias Aplicadas<br>Lima, Perú</p>
+                        <p><span class="contact-label">Teléfono:</span> +51 987 654 321</p>
+                        <p><span class="contact-label">Correo:</span> contacto@urbansync.pe</p>
+                        <p><span class="contact-label">Soporte:</span> smarttraffic@urbansync.pe</p>
+                        <p><span class="contact-label">Web:</span> www.urbansync.pe</p>
+                    </div>
+                </div>
+
+                <div class="col-md-8">
+                    <form class="contact-form">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <input type="text" class="form-control" placeholder="Nombre completo">
+                            </div>
+
+                            <div class="col-md-6">
+                                <input type="email" class="form-control" placeholder="Email">
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <input type="text" class="form-control" placeholder="Entidad / Curso">
+                            </div>
+
+                            <div class="col-md-6">
+                                <select class="form-control">
+                                    <option value="" selected>Selecciona un motivo</option>
+                                    <option value="demo">Solicitar demostración</option>
+                                    <option value="prototipo">Consultar prototipo</option>
+                                    <option value="cisco">Simulación en Cisco</option>
+                                    <option value="otro">Otro</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-12">
+                                <textarea class="form-control" rows="5" placeholder="Mensaje"></textarea>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-12 text-right">
+                                <button type="button" class="btn-submit">ENVIAR MENSAJE</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-3">
+                    <h4>Sobre SmartTraffic</h4>
+                    <p>Sistema inteligente de gestión semafórica desarrollado por UrbanSync. Integra sensores IoT, detección de ciclistas y prioridad RFID para mejorar la movilidad urbana.</p>
+                    <p><a href="#home" class="footer-link">CONOCE MÁS</a></p>
+                </div>
+
+                <div class="col-md-3">
+                    <h4>Enlaces Rápidos</h4>
+                    <ul>
+                        <li><a href="#power">Características</a></li>
+                        <li><a href="#screenshots">Componentes</a></li>
+                        <li><a href="#team">Equipo</a></li>
+                        <li><a href="#contact">Contacto</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-md-3">
+                    <h4>Tecnología</h4>
+                    <ul>
+                        <li><a href="#screenshots">Sensores IoT</a></li>
+                        <li><a href="#screenshots">Lectores RFID</a></li>
+                        <li><a href="#screenshots">MCU / SBM</a></li>
+                        <li><a href="#updates">Cisco Packet Tracer</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-md-3">
+                    <h4>Síguenos</h4>
+                    <div class="footer-tags">
+                        <a href="#contact">Contacto</a>
+                        <a href="#team">Equipo</a>
+                        <a href="#updates">Proyecto</a>
+                        <a href="#power">Solución</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2026 SmartTraffic - UrbanSync | Proyecto de Arquitectura de Computadoras UPC</p>
+        </div>
+    </footer>
+</div>
+
+</body>
+</html>
